@@ -23,6 +23,10 @@ extern "C" {
 
 #include "data_structures.h"
 #include "socket_bridge.h"
+#include "config_reader.h"
+
+// Global Configuration
+ConfigReader g_config;
 
 // Global Data Buffers
 PLC_TO_PC g_plc_to_pc; // Assembly 101 (O->T, Consumed by Adapter)
@@ -197,10 +201,27 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    // FORCE IP ADDRESS to 192.168.0.247 BEFORE NetworkHandlerInitialize
-    // This ensures the socket binds to the correct IP if possible, or at least the CIP identity is correct from start.
-    g_tcpip.interface_configuration.ip_address = inet_addr("192.168.0.247");
-    std::cout << "[MAIN] FORCED IP ADDRESS: 192.168.0.247" << std::endl;
+    // Load configuration from .env file
+    std::cout << "[Config] Loading configuration from .env..." << std::endl;
+    if (!g_config.loadFromFile(".env")) {
+        std::cout << "[Config] Warning: Could not load .env, using defaults" << std::endl;
+    }
+    
+    // Get Adapter IP from configuration (default: 192.168.0.247)
+    std::string adapter_ip_str = g_config.get("ADAPTER_IP", "192.168.0.247");
+    std::cout << "[Config] ADAPTER_IP = " << adapter_ip_str << std::endl;
+    
+    // Convert IP string to network byte order
+    unsigned long adapter_ip = inet_addr(adapter_ip_str.c_str());
+    if (adapter_ip == INADDR_NONE) {
+        std::cerr << "[ERROR] Invalid ADAPTER_IP: " << adapter_ip_str << std::endl;
+        std::cerr << "[ERROR] Using default: 192.168.0.247" << std::endl;
+        adapter_ip = inet_addr("192.168.0.247");
+    }
+    
+    // Set OpENer IP address BEFORE NetworkHandlerInitialize
+    g_tcpip.interface_configuration.ip_address = adapter_ip;
+    std::cout << "[MAIN] OpENer IP configured: " << adapter_ip_str << std::endl;
 
     if (NetworkHandlerInitialize() != kEipStatusOk) {
         std::cerr << "Failed to initialize Network Handler" << std::endl;
