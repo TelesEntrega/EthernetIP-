@@ -1,0 +1,13 @@
+Versão do MSBuild 18.0.5+e22287bf1 para .NET Framework
+
+  Utils.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\utils\Release\Utils.lib
+  ENET_ENCAP.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\enet_encap\Release\ENET_ENCAP.lib
+  CIP.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\cip\Release\CIP.lib
+  NVDATA.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\ports\nvdata\Release\NVDATA.lib
+  PLATFORM_GENERIC.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\ports\Release\PLATFORM_GENERIC.lib
+  SAMPLE_APP.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\ports\WIN32\sample_application\Release\SAMPLE_APP.lib
+  WIN32PLATFORM.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\ports\WIN32\Release\WIN32PLATFORM.lib
+  OpENer.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\OpENer\source\src\ports\WIN32\Release\OpENer.exe
+  main.cpp
+  opener_adapter.vcxproj -> C:\Users\Rankine\Documents\Conexão Weintek CLP\Códigos Python\EthernetIP\cpp_adapter\build\bin\Release\opener_adapter.exe
+  Building Custom Rule C:/Users/Rankine/Documents/Conexão Weintek CLP/Códigos Python/EthernetIP/cpp_adapter/CMakeLists.txt

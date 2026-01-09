@@ -1,0 +1,120 @@
+========================================================================
+   GUIA DE INSTALAÇÃO - ETHERNET/IP AX-3
+========================================================================
+
+Este guia explica como rodar o sistema de comunicação EtherNet/IP em um PC.
+
+PRÉ-REQUISITOS
+----------------
+1. Python 3.10 ou superior instalado
+   - Baixe em: https://www.python.org/downloads/
+   - IMPORTANTE: Na instalação, marque "Add Python to PATH"
+
+2. Visual Studio 2019 ou superior (para compilar C++ Adapter)
+   - Download: https://visualstudio.microsoft.com/downloads/
+   - Durante instalação, selecione "Desktop development with C++"
+   - OU Visual Studio Build Tools (versão menor)
+
+3. CMake (incluído no Visual Studio ou baixar separado)
+   - https://cmake.org/download/
+
+4. Conexão de Rede
+   - O PC deve ter IP 192.168.0.13 configurado
+   - O AX-3 deve estar em 192.168.0.x (mesma rede)
+
+========================================================================
+INSTALAÇÃO - PASSO A PASSO
+========================================================================
+
+ETAPA 1: COMPILAR O C++ ADAPTER
+--------------------------------
+1. Abra "Developer Command Prompt for VS 2019" (ou sua versão)
+
+2. Navegue até a pasta cpp_adapter:
+   cd "c:\...\EthernetIP\cpp_adapter"
+
+3. Crie pasta de build e compile:
+   mkdir build
+   cd build
+   cmake .. -G "Visual Studio 16 2019" -A x64
+   cmake --build . --config Release
+
+4. O executável estará em:
+   cpp_adapter\build\bin\Release\opener_adapter.exe
+
+ETAPA 2: CONFIGURAR PYTHON
+---------------------------
+1. Abra PowerShell ou CMD na pasta EthernetIP
+
+2. Crie ambiente virtual:
+   python -m venv venv
+
+3. Ative o ambiente:
+   PowerShell: .\venv\Scripts\Activate
+   CMD: venv\Scripts\activate.bat
+
+4. Instale dependências:
+   pip install -r requirements.txt
+
+ETAPA 3: TESTAR O SISTEMA
+--------------------------
+1. Inicie o C++ Adapter (em um terminal):
+   cd cpp_adapter\build\bin\Release
+   opener_adapter.exe
+
+2. Em outro terminal, teste a conexão Python:
+   cd EthernetIP
+   venv\Scripts\activate
+   python main.py
+
+3. Se tudo funcionar, use o script completo:
+   python web_app.py
+
+========================================================================
+MODO AUTOMÁTICO (APÓS INSTALAÇÃO)
+========================================================================
+Após compilar o C++ Adapter pela primeira vez, use:
+   
+   iniciar_sistema.bat
+
+Esse script inicia automaticamente o C++ e o Python.
+
+========================================================================
+CONFIGURAÇÃO DO AX-3 (DIADesigner)
+========================================================================
+Certifique-se que o AX-3 está configurado como:
+- EtherNet/IP Scanner
+- Generic EtherNet/IP Device (Adapter no PC)
+- IP do PC: 192.168.0.13
+- RPI: 50 ms
+- Exclusive Owner connection
+- Assembly 100 (PC→PLC): 32 bytes
+- Assembly 101 (PLC→PC): 32 bytes
+- Assembly 102 (Config): 0 bytes
+
+Consulte clp_config.md para detalhes.
+
+========================================================================
+TROUBLESHOOTING
+========================================================================
+ERRO: "CMake not found"
+  → Instale CMake ou use VS Developer Command Prompt
+
+ERRO: "Cannot connect to C++ Adapter"
+  → Verifique se opener_adapter.exe está rodando
+  → Verifique porta 9000 (netstat -ano | findstr :9000)
+
+ERRO: "AX-3 não conecta"
+  → Verifique IP do PC (deve ser 192.168.0.13)
+  → Verifique firewall do Windows
+  → Verifique configuração no DIADesigner
+
+ERRO: "Dados não atualizam"
+  → Verifique Assembly mapping no PLC
+  → Verifique logs do C++ Adapter
+  → RPI pode estar muito lento (aumentar para 100ms)
+
+========================================================================
+SUPORTE
+========================================================================
+Consulte README.txt e cpp_adapter/README_BUILD.md para mais detalhes.
