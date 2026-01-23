@@ -64,6 +64,9 @@ def data_polling_thread():
     """Thread para polling contínuo de dados do PLC"""
     global last_plc_data
     
+    # Define o intervalo de polling com base na configuração
+    polling_interval = comm.POLLING_RATE_MS / 1000.0 if USE_CONFIG else 0.1
+
     while True:
         try:
             with operation_lock:
@@ -87,7 +90,7 @@ def data_polling_thread():
             connection_status['error'] = str(e)
             connection_status['adapter_running'] = False
         
-        time.sleep(0.1)  # 10 Hz polling
+        time.sleep(polling_interval)
 
 # Iniciar thread de polling
 polling_thread = threading.Thread(target=data_polling_thread, daemon=True)
